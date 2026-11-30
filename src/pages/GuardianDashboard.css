@@ -1,0 +1,623 @@
+/* =============================================================================
+   SAHAAY — Family Guardian Dashboard (Simplified)
+   Minimal, clean, premium. Mint green accent on white/near-white.
+   Every element inherits var(--font-sans) from the global Elderly App.
+   ============================================================================= */
+
+/* ── Global inheritance ── */
+.gd-page,
+.gd-page *,
+.gd-page *::before,
+.gd-page *::after {
+  font-family: var(--font-sans);
+  box-sizing: border-box;
+}
+
+/* ── Page shell ── */
+.gd-page {
+  min-height: 100vh;
+  background-color: #f4f7f4;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─────────────────────────────────────────────
+   HEADER
+───────────────────────────────────────────── */
+.gd-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e8ede8;
+  padding: 0.6rem 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.gd-header__inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.gd-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.gd-header__name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  line-height: 1;
+}
+
+.gd-header__app-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #064e3b;
+  letter-spacing: 0.04em;
+}
+
+.gd-demo-pill {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #64748b;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 0.1rem 0.38rem;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+.gd-header__subtitle {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #64748b;
+  margin: 0.1rem 0 0;
+}
+
+.gd-return-btn {
+  background: transparent;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.gd-return-btn:hover {
+  background: #f0fdf4;
+  border-color: #059669;
+}
+
+/* ─────────────────────────────────────────────
+   MAIN LAYOUT
+───────────────────────────────────────────── */
+.gd-main {
+  flex: 1;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* ── Demo notice (single line, low-key) ── */
+.gd-notice {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  line-height: 1.4;
+}
+
+/* ─────────────────────────────────────────────
+   SHARED CARD
+───────────────────────────────────────────── */
+.gd-card {
+  background: #ffffff;
+  border: 1px solid #e8ede8;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+
+/* ─────────────────────────────────────────────
+   PROFILE CARD
+───────────────────────────────────────────── */
+.gd-profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.gd-profile__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f0fdf4;
+  color: #065f46;
+  border: 1px solid #bbf7d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gd-profile__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gd-profile__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.gd-profile__name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.gd-profile__meta {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0.1rem 0 0;
+}
+
+.gd-status-dot-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.gd-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.gd-status-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #15803d;
+}
+
+.gd-profile__secondary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.gd-profile__loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.gd-profile__companion {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+/* ─────────────────────────────────────────────
+   TODAY'S OVERVIEW — 4 STAT TILES
+───────────────────────────────────────────── */
+.gd-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+.gd-stat-tile {
+  background: #ffffff;
+  border: 1px solid #e8ede8;
+  border-radius: 9px;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.gd-stat-tile__icon {
+  color: #047857;
+  margin-bottom: 0.1rem;
+}
+
+.gd-stat-tile__label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gd-stat-tile__value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.gd-stat-tile__value--safe {
+  color: #15803d;
+}
+
+.gd-stat-tile__bar {
+  height: 3px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+
+.gd-stat-tile__fill {
+  height: 100%;
+  background: #10b981;
+  border-radius: 2px;
+}
+
+/* ─────────────────────────────────────────────
+   SECTION TITLE (shared)
+───────────────────────────────────────────── */
+.gd-section-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #064e3b;
+  margin: 0 0 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ─────────────────────────────────────────────
+   TWO-COLUMN LAYOUT (medicines + appointment)
+───────────────────────────────────────────── */
+.gd-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+/* ── Shared row list ── */
+.gd-row-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Medicine rows ── */
+.gd-med-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #f1f5f1;
+}
+
+.gd-med-row:last-child {
+  border-bottom: none;
+}
+
+.gd-med-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.gd-med-row__name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gd-med-row__time {
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+/* ── Next appointment block ── */
+.gd-apt-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.gd-apt-block__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.gd-apt-block__doctor {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.gd-apt-block__specialty {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin: 0.15rem 0 0;
+}
+
+.gd-apt-block__when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.gd-apt-block__date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.gd-apt-block__time {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.gd-empty {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────────
+   STATUS PILLS
+───────────────────────────────────────────── */
+.gd-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.13rem 0.42rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.gd-pill--taken {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.gd-pill--upcoming {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* ─────────────────────────────────────────────
+   SOS MONITOR
+───────────────────────────────────────────── */
+.gd-sos-monitor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.gd-sos-monitor .gd-section-title {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.gd-sos-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.gd-sos-status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+  flex-shrink: 0;
+}
+
+.gd-sos-status__text {
+  font-size: 0.82rem;
+  color: #064e3b;
+  font-weight: 500;
+}
+
+.gd-sos-trigger-btn {
+  background: transparent;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  padding: 0.35rem 0.8rem;
+  border-radius: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.gd-sos-trigger-btn:hover {
+  background: #fee2e2;
+}
+
+/* ─────────────────────────────────────────────
+   SIMULATED SOS ALERT BANNER
+───────────────────────────────────────────── */
+.gd-sos-alert {
+  background: #fef2f2;
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+}
+
+.gd-sos-alert__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: #b91c1c;
+  margin-bottom: 0.4rem;
+}
+
+.gd-sos-alert__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #b91c1c;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.gd-sos-alert__sim-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+
+.gd-sos-alert__time {
+  font-size: 0.72rem;
+  color: #7f1d1d;
+  margin: 0.1rem 0 0;
+}
+
+.gd-sos-alert__body {
+  font-size: 0.82rem;
+  color: #1e293b;
+  margin: 0 0 0.25rem;
+  line-height: 1.4;
+}
+
+.gd-sos-alert__notice {
+  font-size: 0.72rem;
+  color: #7f1d1d;
+  font-style: italic;
+  margin: 0 0 0.6rem;
+}
+
+.gd-sos-alert__dismiss {
+  background: #ef4444;
+  color: #ffffff;
+  border: none;
+  padding: 0.35rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.gd-sos-alert__dismiss:hover {
+  background: #dc2626;
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+.gd-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+}
+
+.gd-return-footer-btn {
+  background: #065f46;
+  color: #ffffff;
+  border: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.gd-return-footer-btn:hover {
+  background: #047857;
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .gd-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gd-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .gd-sos-monitor {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .gd-header__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .gd-return-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .gd-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gd-apt-block {
+    flex-direction: column;
+  }
+
+  .gd-apt-block__when {
+    align-items: flex-start;
+  }
+
+  .gd-footer {
+    justify-content: stretch;
+  }
+
+  .gd-return-footer-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

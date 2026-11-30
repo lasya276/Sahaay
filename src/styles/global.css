@@ -1,0 +1,132 @@
+:root {
+  /* Warm, welcoming elderly-friendly Indian care companion palette */
+  --color-bg: #f8faf5; /* Warm soft cream / mint undertone */
+  --color-surface: #ffffff; /* Crisp card background */
+  --color-surface-warm: #fefefb; /* Subtle warm cream */
+  --color-surface-soft: #f0f7f2; /* Soft mint tint */
+  --color-border: #e3ede5; /* Delicate minty border */
+  --color-text: #1a3325; /* Deep evergreen text for high contrast readability */
+  --color-text-muted: #4a6353; /* Muted herbal sage for secondary notes */
+  --color-text-light: #6e8576;
+  
+  /* Brand Greens */
+  --color-primary: #1e6b45; /* Rich evergreen */
+  --color-primary-dark: #134e31; /* Deep forest green */
+  --color-primary-soft: #ddf0e4; /* Mint green accent */
+  --color-primary-light: #e8f5ec; /* Very soft mint glow */
+
+  /* Emergency Red */
+  --color-sos: #d92d20;
+  --color-sos-dark: #b42318;
+  --color-sos-light: #fee4e2;
+
+  /* Accent warm colors */
+  --color-amber-soft: #fef0c7;
+  --color-amber-dark: #93370d;
+  --color-blue-soft: #e0f2fe;
+  --color-blue-dark: #0369a1;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 4px rgba(26, 51, 37, 0.04);
+  --shadow-md: 0 4px 14px rgba(26, 51, 37, 0.07);
+  --shadow-lg: 0 10px 25px rgba(26, 51, 37, 0.1);
+  --shadow-sos: 0 4px 18px rgba(217, 45, 32, 0.28);
+
+  --nav-height: 74px;
+  --max-content-width: 900px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+p,
+span,
+div,
+a,
+label,
+strong,
+b,
+em,
+i,
+small,
+time,
+code,
+pre,
+blockquote,
+ul,
+ol,
+li {
+  font-family: var(--font-sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-sans);
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select,
+optgroup,
+option {
+  font-family: var(--font-sans);
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
+}

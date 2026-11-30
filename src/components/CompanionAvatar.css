@@ -1,0 +1,460 @@
+/* ==========================================================================
+   SAHAAY 3D Animated Companion Avatar Styling
+   Accurately frames the upper body of Dadi & Dada from the 3D reference image.
+   ========================================================================== */
+
+.companion-3d-wrapper {
+  position: relative;
+  width: var(--companion-size, 220px);
+  height: calc(var(--companion-size, 220px) * 1.08);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  isolation: isolate;
+}
+
+/* Ambient Mint & Cream Glow Backdrop */
+.companion-3d__aura {
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(200, 235, 218, 0.85) 0%,
+    rgba(227, 245, 234, 0.45) 55%,
+    transparent 75%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Viewport Window: Clean circular / rounded frame hiding all background text & labels */
+.companion-3d__viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% 50% 46% 46% / 48% 48% 44% 44%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #ebf7f0 0%, #d8eee1 100%);
+  border: 4px solid #ffffff;
+  box-shadow:
+    0 12px 32px rgba(26, 51, 37, 0.12),
+    0 4px 12px rgba(26, 51, 37, 0.08),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9);
+  z-index: 1;
+}
+
+/* Inner Stage hosting the character and expressive layers */
+.companion-3d__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 88%;
+}
+
+/* High-Resolution 3D Character Sprite mapping */
+.companion-3d__character-sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  /* Source image is 1024 x 682 px.
+     Sprite size: scale width to 216% so each half spans roughly 100% of the viewport width.
+  */
+  background-size: 216% auto;
+  pointer-events: none;
+}
+
+/* Dadi / Nani: Centered on the left half character (upper body, green saree, friendly wave)
+   The button labels at bottom (y ~ 500-600) are trimmed off naturally by the viewport bounds.
+*/
+.sprite--female {
+  background-position: 5.5% 6%;
+}
+
+/* Dada / Nana: Centered on the right half character (upper body, Nehru jacket, thumbs up)
+   The button labels at bottom are trimmed off by the viewport bounds.
+*/
+.sprite--male {
+  background-position: 96.5% 6%;
+}
+
+/* --------------------------------------------------------------------------
+   Natural Eye Blinking Overlay
+   Positions subtle translucent lids over the eyes that blink realistically.
+   -------------------------------------------------------------------------- */
+.companion-3d__eye-overlay {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.eye-overlay--female {
+  top: 31%;
+  left: 36%;
+  width: 32%;
+  height: 12%;
+}
+
+.eye-overlay--male {
+  top: 30.5%;
+  left: 35.5%;
+  width: 32%;
+  height: 12%;
+}
+
+.eye-blink-shutter {
+  position: absolute;
+  width: 36%;
+  height: 100%;
+  background: rgba(229, 186, 146, 0.92);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scaleY(0.1);
+  transform-origin: center top;
+}
+
+.eye-blink-shutter.left-eye {
+  left: 2%;
+}
+
+.eye-blink-shutter.right-eye {
+  right: 2%;
+}
+
+/* --------------------------------------------------------------------------
+   Animated Speaking Cadence Overlay
+   -------------------------------------------------------------------------- */
+.companion-3d__mouth-overlay {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mouth-overlay--female {
+  top: 45%;
+  left: 45%;
+  width: 13%;
+  height: 7%;
+}
+
+.mouth-overlay--male {
+  top: 47%;
+  left: 45%;
+  width: 13%;
+  height: 7%;
+}
+
+.mouth-pulse-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(163, 31, 31, 0.25) 0%, transparent 75%);
+  animation: speakingMouthPulse 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes speakingMouthPulse {
+  0% { transform: scale(0.85); opacity: 0.3; }
+  100% { transform: scale(1.3); opacity: 0.8; }
+}
+
+/* --------------------------------------------------------------------------
+   1. ANIMATION STATE: IDLE
+   Gentle breathing, natural blinking, subtle organic head sway.
+   -------------------------------------------------------------------------- */
+.companion-3d--idle .companion-3d__stage {
+  animation: idle3DBreathing 4.8s ease-in-out infinite;
+}
+
+.companion-3d--idle .eye-blink-shutter {
+  animation: natural3DBlink 4.2s ease-in-out infinite;
+}
+
+@keyframes idle3DBreathing {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.018) translateY(-2px);
+  }
+}
+
+@keyframes natural3DBlink {
+  0%, 93%, 100% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+  96% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. ANIMATION STATE: LISTENING
+   Attentive tilt, listening indicator ripples.
+   -------------------------------------------------------------------------- */
+.companion-3d--listening .companion-3d__stage {
+  animation: listening3DTilt 2.4s ease-in-out infinite alternate;
+}
+
+.companion-state-indicator--listening {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.state-pulse-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid #10b981;
+  animation: pulseListenWave 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.wave-2 {
+  animation-delay: 0.8s;
+}
+
+@keyframes listening3DTilt {
+  0% {
+    transform: rotate(-1.5deg) translateY(-1px) scale(1.01);
+  }
+  100% {
+    transform: rotate(2deg) translateY(-2.5px) scale(1.02);
+  }
+}
+
+@keyframes pulseListenWave {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. ANIMATION STATE: THINKING
+   Subtle contemplative sway, thinking thought badge.
+   -------------------------------------------------------------------------- */
+.companion-3d--thinking .companion-3d__stage {
+  animation: thinking3DSway 3.2s ease-in-out infinite alternate;
+}
+
+.companion-state-indicator--thinking {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 6px 10px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.state-thinking-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-primary, #10b981);
+  animation: pulseDot 1.4s infinite ease-in-out;
+}
+
+.state-thinking-dot.dot-2 {
+  animation-delay: 0.2s;
+}
+
+.state-thinking-dot.dot-3 {
+  animation-delay: 0.4s;
+}
+
+@keyframes thinking3DSway {
+  0% {
+    transform: rotate(-2.5deg) translateY(-1px);
+  }
+  100% {
+    transform: rotate(2.5deg) translateY(-2px);
+  }
+}
+
+@keyframes floatThinking {
+  0% {
+    transform: translateY(0) scale(0.95);
+  }
+  100% {
+    transform: translateY(-6px) scale(1.05);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. ANIMATION STATE: SPEAKING
+   Cheerful nodding, lively soundwave ripples.
+   -------------------------------------------------------------------------- */
+.companion-3d--speaking .companion-3d__stage {
+  animation: speaking3DNod 1.2s ease-in-out infinite;
+}
+
+.companion-state-indicator--speaking {
+  position: absolute;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.3rem 0.75rem;
+  background: rgba(30, 107, 69, 0.9);
+  backdrop-filter: blur(4px);
+  border-radius: var(--radius-full);
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(30, 107, 69, 0.35);
+}
+
+.speaking-wave-bar {
+  width: 4px;
+  background-color: #ffffff;
+  border-radius: var(--radius-full);
+  animation: speakingBarWave 0.7s ease-in-out infinite alternate;
+}
+
+.speaking-wave-bar.bar-1 { height: 10px; animation-delay: 0.1s; }
+.speaking-wave-bar.bar-2 { height: 18px; animation-delay: 0.25s; }
+.speaking-wave-bar.bar-3 { height: 14px; animation-delay: 0.15s; }
+.speaking-wave-bar.bar-4 { height: 8px; animation-delay: 0.3s; }
+
+@keyframes speaking3DNod {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.015) rotate(0.8deg);
+  }
+}
+
+@keyframes speakingBarWave {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1.2); }
+}
+
+/* --------------------------------------------------------------------------
+   5. ANIMATION STATE: REMINDING
+   Directs visual focus towards reminder cards with pointing gesture & glow.
+   -------------------------------------------------------------------------- */
+.companion-3d--reminding .companion-3d__stage {
+  animation: reminding3DAttention 2.2s ease-in-out infinite alternate;
+}
+
+.companion-state-indicator--reminding {
+  position: absolute;
+  bottom: 12px;
+  right: -6px;
+  z-index: 10;
+  animation: bouncePointer 1.6s ease-in-out infinite alternate;
+}
+
+.reminding-pointer-icon {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+  display: block;
+  transform: rotate(45deg);
+}
+
+.reminding-glow-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px dashed #f59e0b;
+  animation: spinReminderRing 12s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes reminding3DAttention {
+  0% {
+    transform: rotate(1deg) translateY(0);
+  }
+  100% {
+    transform: rotate(3.5deg) translateY(-3px) scale(1.02);
+  }
+}
+
+@keyframes bouncePointer {
+  0% {
+    transform: translateY(0) scale(0.95);
+  }
+  100% {
+    transform: translateY(-6px) scale(1.1);
+  }
+}
+
+@keyframes spinReminderRing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --------------------------------------------------------------------------
+   Companion Status Pill
+   -------------------------------------------------------------------------- */
+.companion-3d__status-pill {
+  position: absolute;
+  bottom: -6px;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 4px 12px rgba(26, 51, 37, 0.09);
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.status-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+}
+
+.status-pill-dot--listening {
+  background-color: #ef4444;
+  animation: pulseDot 1.2s infinite;
+}
+
+.status-pill-dot--thinking {
+  background-color: #f59e0b;
+  animation: pulseDot 1.4s infinite;
+}
+
+.status-pill-dot--speaking {
+  background-color: #10b981;
+  animation: pulseDot 0.8s infinite;
+}
+
+.status-pill-dot--reminding {
+  background-color: #f59e0b;
+  animation: pulseDot 1.2s infinite;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.85); opacity: 0.7; }
+}

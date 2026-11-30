@@ -1,0 +1,162 @@
+.emergency-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.emergency-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(26, 10, 10, 0.7);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.2s ease;
+}
+
+.emergency-modal__dialog {
+  position: relative;
+  z-index: 111;
+  background-color: #ffffff;
+  border-radius: var(--radius-xl);
+  border: 2px solid #fecdd3;
+  box-shadow: 0 20px 45px rgba(217, 45, 32, 0.25);
+  width: 100%;
+  max-width: 520px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.emergency-modal__icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--color-sos-light);
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  border: 3px solid #fca5a5;
+  box-shadow: 0 4px 14px rgba(217, 45, 32, 0.2);
+}
+
+.emergency-modal__title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-sos-dark);
+  margin-bottom: 1rem;
+}
+
+.emergency-modal__card {
+  background-color: #fff5f5;
+  border: 1px solid #fee2e2;
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.emergency-modal__text {
+  font-size: 1.02rem;
+  color: #7f1d1d;
+  line-height: 1.45;
+  margin-bottom: 0.5rem;
+}
+
+.emergency-modal__subtext {
+  font-size: 0.92rem;
+  color: #991b1b;
+  line-height: 1.45;
+}
+
+.emergency-modal__contacts-preview {
+  width: 100%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.emergency-modal__contacts-title {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.6rem;
+}
+
+.emergency-modal__contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed var(--color-border);
+  font-size: 0.92rem;
+}
+
+.emergency-modal__contact-row:last-child {
+  border-bottom: none;
+}
+
+.emergency-modal__contact-name {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.emergency-modal__contact-pill {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.emergency-modal__action-btn {
+  width: 100%;
+  background: var(--color-sos);
+  color: #ffffff;
+  padding: 0.95rem 1.5rem;
+  border-radius: var(--radius-full);
+  font-size: 1.08rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sos);
+  transition: all 0.15s ease;
+}
+
+.emergency-modal__action-btn:hover,
+.emergency-modal__action-btn:focus-visible {
+  background: var(--color-sos-dark);
+  box-shadow: 0 8px 24px rgba(217, 45, 32, 0.4);
+  outline: none;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 768px) {
+  .emergency-modal__dialog {
+    padding: 2.25rem 2.25rem;
+  }
+}

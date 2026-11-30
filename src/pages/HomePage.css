@@ -1,0 +1,661 @@
+/* Home screen container */
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+/* 1. Welcoming Hero Banner */
+.home-greeting-card {
+  background: #ffffff;
+  border: none;
+  border-radius: var(--radius-xl);
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-greeting-card::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, var(--color-primary-soft) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.home-greeting-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  position: relative;
+  z-index: 1;
+}
+
+.home-greeting-card__badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.home-greeting-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.home-companion-label-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: none;
+  padding: 0.2rem 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #64748b;
+  transition: color 0.15s ease;
+  cursor: pointer;
+}
+
+.home-companion-label-btn:hover {
+  color: var(--color-primary-dark);
+}
+
+.companion-toggle-icon {
+  color: #94a3b8;
+}
+
+.home-greeting-card__title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.home-greeting-card__subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+/* 2. Avatar Hero Section */
+.home-avatar-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem 0 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.home-avatar-hero__wrapper {
+  position: relative;
+  margin-bottom: 1.25rem;
+  transition: transform 0.2s ease;
+}
+
+.home-avatar-hero__wrapper:hover {
+  transform: translateY(-2px);
+}
+
+.home-avatar-hero__status-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 14px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary-soft);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: 50%;
+  animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+}
+
+/* 3. Primary "Talk to SAHAAY" Button */
+.talk-sahaay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #ffffff;
+  padding: 1.15rem 2.25rem;
+  border-radius: var(--radius-full);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(30, 107, 69, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 64px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.talk-sahaay-btn:hover,
+.talk-sahaay-btn:focus-visible {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(30, 107, 69, 0.42);
+  outline: none;
+}
+
+.talk-sahaay-btn:active {
+  transform: scale(0.98);
+}
+
+.talk-sahaay-btn__icon-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  font-size: 1.35rem;
+}
+
+.talk-sahaay-btn__sub {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  margin-top: 0.5rem;
+}
+
+/* 4. Section Headers */
+.home-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding: 0 0.25rem;
+}
+
+.home-section-header__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.home-section-header__link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s ease;
+}
+
+.home-section-header__link:hover {
+  color: var(--color-primary-dark);
+}
+
+/* 5. Flat Borderless Medicine Reminders (Requirement 4) */
+.home-med-flat-list {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 0.85rem 1.35rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.home-med-flat-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.home-med-flat-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0.5rem;
+}
+
+.home-med-flat-item:first-child {
+  padding-top: 0.5rem;
+}
+
+.home-med-flat-item__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.home-med-flat-item__name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0;
+}
+
+.home-med-flat-item__time {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  white-space: nowrap;
+}
+
+.home-med-flat-item__details {
+  font-size: 0.92rem;
+  color: #64748b;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.home-med-flat-item__instructions {
+  color: #94a3b8;
+}
+
+.meta-sep {
+  margin: 0 0.4rem;
+  color: #cbd5e1;
+}
+
+.sample-label-muted {
+  display: block;
+  font-size: 0.74rem;
+  color: #94a3b8;
+  margin-top: 0.35rem;
+  font-weight: 400;
+}
+
+/* 6. Flat Borderless Upcoming Appointment Card */
+.home-apt-flat-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.home-apt-flat-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.home-apt-flat-card__doctor {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0;
+}
+
+.home-apt-flat-card__time {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  white-space: nowrap;
+}
+
+.home-apt-flat-card__details {
+  font-size: 0.92rem;
+  color: #64748b;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.home-apt-flat-card__link {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.15s ease;
+}
+
+.home-apt-flat-card__link:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Empty states */
+.empty-state-card {
+  background-color: #ffffff;
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.empty-state-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0;
+}
+
+.empty-state-desc {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0 0 1rem;
+  max-width: 420px;
+}
+
+.empty-state-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.empty-state-sample-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #f8fafc;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.empty-state-sample-btn:hover {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary);
+}
+
+.appointment-card__title {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.appointment-card__specialty {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.appointment-card__clinic {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.appointment-card__meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-surface-soft);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.appointment-card__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.appointment-card__action-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-full);
+  transition: all 0.15s ease;
+}
+
+.appointment-card__action-btn:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* 7. Dedicated SOS Banner Section */
+.sos-banner {
+  background: linear-gradient(135deg, #fff1f0 0%, #fee4e2 100%);
+  border: 2px solid #fecdd3;
+  border-radius: var(--radius-xl);
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 4px 14px rgba(217, 45, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sos-banner__content {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.sos-banner__icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.sos-banner__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sos-banner__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-sos-dark);
+}
+
+.sos-banner__desc {
+  font-size: 0.95rem;
+  color: #7f1d1d;
+  line-height: 1.4;
+}
+
+.sos-banner__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background: var(--color-sos);
+  color: #ffffff;
+  padding: 1rem 1.75rem;
+  border-radius: var(--radius-full);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-sos);
+  transition: all 0.15s ease;
+  min-height: 54px;
+}
+
+.sos-banner__btn:hover,
+.sos-banner__btn:focus-visible {
+  background: var(--color-sos-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(217, 45, 32, 0.38);
+  outline: none;
+}
+
+.sos-banner__btn:active {
+  transform: scale(0.98);
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .home-page {
+    gap: 1.75rem;
+  }
+
+  .home-greeting-card {
+    padding: 2rem 2.25rem;
+  }
+
+  .home-greeting-card__title {
+    font-size: 2.15rem;
+  }
+
+  .home-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .appointment-card {
+    padding: 1.75rem;
+  }
+
+  .appointment-card__top {
+    gap: 1.25rem;
+  }
+
+  .appointment-card__doctor {
+    font-size: 1.35rem;
+  }
+
+  .sos-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+  }
+
+  .sos-banner__btn {
+    flex-shrink: 0;
+    min-width: 220px;
+  }
+}
+
+/* Empty States for Medicines and Appointments */
+.empty-state-card {
+  background-color: var(--color-surface);
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.empty-state-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.8;
+}
+
+.empty-state-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.35rem;
+}
+
+.empty-state-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  max-width: 440px;
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+}
+
+.empty-state-sample-btn {
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-md);
+  transition: all 0.15s ease;
+}
+
+.empty-state-sample-btn:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+.sample-badge-tag {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
