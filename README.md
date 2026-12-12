@@ -24,7 +24,11 @@ SAHAAY brings daily healthcare management, emotional companionship, and family c
 With a voice-first interface, friendly virtual companions, and easy navigation, SAHAAY helps seniors manage everyday activities with greater independence.
 
 ---
+## Live Demo
 
+**Click** https://sahaay-lemon.vercel.app/appointments
+
+---
 ## Key Features
 
 ### 1. Daily Care 💊
