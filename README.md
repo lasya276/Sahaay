@@ -26,7 +26,7 @@ With a voice-first interface, friendly virtual companions, and easy navigation, 
 ---
 ## Live Demo
 
-**Click** https://sahaay-lemon.vercel.app/appointments
+**Click** https://sahaay-lemon.vercel.app
 
 ---
 ## Key Features
